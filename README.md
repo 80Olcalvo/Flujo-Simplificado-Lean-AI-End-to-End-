@@ -1,121 +1,126 @@
-# 🚀 Framework 'Lean AI' para PyMEs: Ciclo de Vida de Casos de Uso
+🚀 Framework 'Lean AI 2.0' para PyMEs: Ciclo de Vida & Refinamiento de Casos de Uso
+Bienvenido al repositorio de documentación del proceso Lean AI 2.0 para la priorización, refinamiento, desarrollo y despliegue de soluciones de Inteligencia Artificial en Pequeñas y Medianas Empresas.
 
-Bienvenido al repositorio de documentación del proceso de adopción, desarrollo y despliegue de soluciones de Inteligencia Artificial enfocado en la agilidad operativa para Pequeñas y Medianas Empresas (PyMEs).
+Esta versión 2.0 incluye el paso crítico de Refinamiento Técnico y Data Handoff previo a la Prueba de Concepto (PoC), evitando que los equipos técnicos pierdan tiempo persiguiendo accesos o muestras de datos sin estructurar.
 
-Este marco de trabajo reemplaza la pesada burocracia corporativa por **controles rápidos, consolidación de roles y priorización inteligente**, asegurando que solo las iniciativas con mayor impacto y factibilidad consuman recursos técnicos.
+👥 1. Consolidación de Roles
+Para mantener la agilidad operativa sin crear comités pesados, las responsabilidades se concentran en tres figuras:
 
----
+Rol Simplificado	Equivalente Corporativo	Responsabilidades
+Product & Business Owner	Sponsor, Negocio, Finanzas	Redacta la Ficha Única, entrega la muestra de datos reales (DoR) y aprueba el ROI/presupuesto.
+Líder Técnico de IA	Arquitecto, Data Scientist, SecOps	Filtra en la Matriz de Priorización, valida la Definition of Ready (DoR) y calcula el TCO mensual.
+Desarrollador / DevOps	Dev, QA, MLOps, IT Ops	Ejecuta el refinamiento técnico, la PoC timeboxed (7-10 días), el despliegue y genera el Runbook.
+🎯 2. Matriz de Priorización de Casos de Uso
+En la Fase 1, cada idea (Ficha Única) se evalúa en una sesión de 30 minutos cruzando Impacto/Valor contra Esfuerzo/Dificultad:
 
-## 👥 1. Consolidación de Roles
+🟢 Cuadrante 1: Ganancias Rápidas (Quick Wins) - [Alto Impacto / Bajo Esfuerzo]: Avanzan de inmediato a la Fase de Refinamiento Técnico.
 
-Para mantener la agilidad, los roles tradicionales se consolidan en tres figuras clave:
+🔵 Cuadrante 2: Proyectos Estratégicos - [Alto Impacto / Alto Esfuerzo]: Requieren planificación de arquitectura y datos. Se agendan para sprints futuros.
 
-| Rol Simplificado | Equivalente Corporativo | Responsabilidades |
-| :--- | :--- | :--- |
-| **Product & Business Owner** | Negocio, Finanzas, Sponsor | Identifica la necesidad mediante una *Ficha Única*, evalúa el impacto de negocio, y aprueba el presupuesto/ROI. |
-| **Líder Técnico de IA** | Arquitecto, Data Scientist, Ciberseguridad | Evalúa la viabilidad técnica, disponibilidad de datos, riesgos de seguridad y estima costos de APIs/Cloud. |
-| **Desarrollador / DevOps** | Dev, QA, MLOps, Soporte TI | Ejecuta la Prueba de Concepto (PoC), integra, despliega y documenta la operación (Soporte Nivel 2). |
+🟡 Cuadrante 3: Tareas Menores - [Bajo Impacto / Bajo Esfuerzo]: Se ejecutan solo si hay capacidad ociosa en el equipo.
 
----
+🔴 Cuadrante 4: Zona de Descarte - [Bajo Impacto / Alto Esfuerzo]: Se archivan inmediatamente.
 
-## 🎯 2. Matriz de Priorización de Casos de Uso
+🔄 3. El Flujo End-to-End (4 Fases Ajustadas)
+Fase 1: Entrada y Filtro Express (1-2 días)
+Ideación: El Product Owner redacta la Ficha Única (One-Pager) con la necesidad, el KPI a impactar y la fuente de datos.
 
-Antes de invertir tiempo en desarrollo o pruebas técnicas, toda idea debe pasar por una reunión de alineación de 30 minutos y ubicarse en la matriz de priorización basada en dos ejes: **Impacto/Valor (Retorno)** y **Esfuerzo/Dificultad (Factibilidad)**.
+Priorización: Sesión de 30 min con el Líder Técnico para ubicar la iniciativa en la Matriz de Priorización.
 
-*   🟢 **Cuadrante 1: Ganancias Rápidas (Quick Wins)** - *[Alto Impacto / Bajo Esfuerzo]*: Pasan directamente a la Fase de PoC. Generalmente usan modelos pre-entrenados o APIs existentes (ej. OpenAI, Anthropic).
-*   🔵 **Cuadrante 2: Proyectos Estratégicos** - *[Alto Impacto / Alto Esfuerzo]*: Requieren planificación. Suelen implicar preparación de datos propia (Fine-tuning o RAG complejo). Se agendan para el futuro.
-*   🟡 **Cuadrante 3: Tareas Menores** - *[Bajo Impacto / Bajo Esfuerzo]*: Automatizaciones sencillas. Se delegan o se hacen si hay capacidad ociosa en el equipo técnico.
-*   🔴 **Cuadrante 4: Descartar** - *[Bajo Impacto / Alto Esfuerzo]*: Se archivan inmediatamente.
+Fase 2: Refinamiento Técnico & Data Handoff (2-3 días) ⚠️ PASO CLAVE LEAN AI 2.0
+Muestra de Datos Reales: El Product Owner entrega entre 5 y 10 ejemplos reales y anonimizados (ej. 10 PDFs de facturas o 5 transcripciones de llamadas).
 
----
+Contrato I/O: Definición exacta de la entrada (PDF, audio, JSON) y salida esperada (campos extraídos, texto redactado, tabla).
 
-## 🔄 3. El Flujo End-to-End (Las 3 Fases)
+Cumplimiento de DoR (Definition of Ready): Habilitación de accesos (API Keys, permisos en Google Drive/Cloud Storage). Si no hay datos ni accesos, el caso se pausa en Bloqueado: Pendiente por Negocio.
 
-### Fase 1: Entrada y Filtro Express (1-2 días)
-1. **Ideación:** El Product Owner llena una "Ficha Única" (One-Pager) con el problema, el KPI a mejorar y los datos disponibles.
-2. **Filtro / Matriz:** Reunión de 30 min con el Líder Técnico. Se ubica el caso en la matriz de priorización. Si es Quick Win, avanza.
+Fase 3: PoC Timeboxed y Aprobación Financiera (1-2 semanas)
+Prueba de Concepto (PoC): El Desarrollador ejecuta una prueba de 7 a 10 días usando modelos o APIs pre-entrenadas sobre el dataset de muestra (Criterio Fail-Fast).
 
-### Fase 2: PoC Timeboxed y Aprobación Financiera (1-2 semanas)
-3. **Prueba de Concepto (PoC):** El Desarrollador tiene un límite de 10 días para probar llamadas a APIs comerciales con datos reales (Fail-Fast).
-4. **Estimación y GO/NO-GO:** El Líder Técnico estima el costo recurrente (TCO mensual). El Product Owner aprueba directamente el presupuesto sin comités.
+Cálculo de TCO & GO Financiero: El Líder Técnico estima el costo recurrente mensual (tokens, licencias, consumo Cloud) y el Product Owner aprueba directamente sin comités.
 
-### Fase 3: Construcción, Despliegue y Auto-Soporte (2-4 semanas)
-5. **Desarrollo Ágil:** Iteraciones bajo un tablero Kanban.
-6. **Paso a Producción:** Despliegue con control de límites de consumo.
-7. **Transición Operativa:** Creación de un *Runbook* de soporte por parte del Desarrollador para que el negocio opere la herramienta.
+Fase 4: Construcción, Despliegue y Auto-Soporte (2-4 semanas)
+Desarrollo Ágil Kanban: Integración del flujo y configuración de límites de consumo (Billing Caps).
 
----
+Despliegue a Producción: Entrega al usuario final.
 
-## 📊 4. Diagramas de Proceso (Mermaid)
+Transición Operativa: El Desarrollador genera el Runbook de soporte Nivel 2 y capacita al usuario.
 
-### Flujograma Formal: Ciclo de Vida Lean AI
-
-```mermaid
+📊 4. Diagramas de Proceso en Mermaid.js
+Flujograma Formal: Ciclo de Vida Lean AI 2.0
+Fragmento de código
 flowchart TD
-    A([Idea / Necesidad de Negocio]) --> B[Ficha Única - One Pager]
-    B --> C{Reunión Alineación 30m}
-    C -->|Bajo Impacto / Alto Esfuerzo| Z([Archivar / Descartar])
-    C -->|Quick Win / Estratégico| D[PoC Timeboxed 10 días]
+    A([1. Idea / Ficha Única]) --> B{2. Filtro & Matriz Prioridad}
+    B -->|Bajo Impacto / Alto Esfuerzo| Z([Archivar / Descartar])
+    B -->|Quick Win / Estratégico| C[3. Aprobación de Intención]
     
-    D --> E{¿PoC Exitosa?}
-    E -->|No| Y([Cancelar Iniciativa])
-    E -->|Sí| F[Cálculo Costos TCO]
+    C --> D[4. Refinamiento & Data Handoff\n2-3 días max]
+    D --> E{¿Cumple DoR?\nDatos + Accesos + I/O}
+    E -->|No| F[Bloqueado: Pendiente por Negocio]
+    F --> D
     
-    F --> G{Aprobación Financiera Directa}
-    G -->|Rechazado| Y
-    G -->|Aprobado| H[Desarrollo Ágil Kanban]
+    E -->|Sí| G[5. PoC Timeboxed\n7-10 días]
+    G --> H{¿PoC Exitosa?}
+    H -->|No| Y([Cancelar / Fail-Fast])
+    H -->|Sí| I[6. Cálculo TCO & Aprobación]
     
-    H --> I[Paso a Producción]
-    I --> J[Transición Operativa & Creación de Runbook]
-    J --> K([Solución Operativa])
+    I --> J[7. Desarrollo Ágil Kanban]
+    J --> K[8. Paso a Producción]
+    K --> L[9. Transición Operativa & Runbook]
+    L --> M([Solución Operativa])
 
     classDef start_end fill:#2c3e50,stroke:#fff,stroke-width:2px,color:#fff;
     classDef phase1 fill:#3498db,stroke:#2980b9,color:#fff;
+    classDef new_step fill:#d35400,stroke:#e67e22,color:#fff;
     classDef phase2 fill:#e67e22,stroke:#d35400,color:#fff;
     classDef phase3 fill:#27ae60,stroke:#2ecc71,color:#fff;
     classDef decision fill:#8e44ad,stroke:#9b59b6,color:#fff;
 
-    class A,Z,Y,K start_end;
-    class B phase1;
-    class D,F phase2;
-    class H,I,J phase3;
-    class C,E,G decision;
-```
-
-### Diagrama de Secuencia
-
-```mermaid
-
+    class A,Z,Y,M start_end;
+    class B,C phase1;
+    class D,F new_step;
+    class G,I phase2;
+    class J,K,L phase3;
+    class E,H decision;
+Diagrama de Secuencia: Refinamiento y Handoff de Datos
+Fragmento de código
 sequenceDiagram
     autonumber
-    participant PO as Product Owner
-    participant LT as Líder Técnico
+    participant PO as Product Owner (Negocio)
+    participant LT as Líder Técnico IA
     participant DEV as Desarrollador / DevOps
 
     rect rgb(230, 240, 255)
     Note over PO,DEV: FASE 1: ENTRADA Y FILTRO EXPRESS
-    PO->>LT: Presenta Ficha Única (Idea, KPIs, Datos)
-    LT-->>PO: Analiza Viabilidad de Datos y Seguridad
-    LT->>LT: Clasificación en Matriz de Prioridad
+    PO->>LT: Presenta Ficha Única (Idea, KPIs)
+    LT->>LT: Evalúa en Matriz de Prioridad
     end
 
     alt Es Quick Win / Prioritario
-        rect rgb(255, 240, 230)
-        Note over PO,DEV: FASE 2: PoC Y APROBACIÓN
-        PO->>DEV: Aprueba inicio de Prueba de Concepto (PoC)
-        DEV->>DEV: Ejecuta PoC (Máximo 10 días)
-        DEV-->>LT: Entrega resultados técnicos y consumo
-        LT->>PO: Presenta Costos (TCO) y Viabilidad Final
-        PO->>DEV: Aprueba Presupuesto (GO)
+        rect rgb(255, 235, 220)
+        Note over PO,DEV: FASE 2: REFINAMIENTO TÉCNICO & DATA HANDOFF
+        PO->>DEV: Entrega muestra de datos reales (5-10 ejemplos)
+        PO->>DEV: Define Contrato de Entrada/Salida (I/O) y Accesos
+        DEV->>LT: Revisa Definition of Ready (DoR)
         end
 
-        rect rgb(230, 255, 240)
-        Note over PO,DEV: FASE 3: CONSTRUCCIÓN Y DESPLIEGUE
-        DEV->>DEV: Desarrollo Ágil y MLOps Básico
-        DEV->>DEV: Despliegue en Producción
-        DEV-->>PO: Entrega Solución y Runbook de Soporte
+        alt Datos Incompletos / Sin Accesos
+            DEV-->>PO: Estado: Bloqueado (Pendiente información por Negocio)
+        else DoR Cumplida
+            rect rgb(255, 245, 230)
+            Note over PO,DEV: FASE 3: PoC TIMEBOXED Y APROBACIÓN
+            DEV->>DEV: Ejecuta PoC (7-10 días max)
+            DEV-->>LT: Presenta resultados técnicos y precisión
+            LT->>PO: Presenta Costos TCO y viabilidad
+            PO->>DEV: Aprueba Presupuesto (GO)
+            end
+
+            rect rgb(230, 255, 240)
+            Note over PO,DEV: FASE 4: CONSTRUCCIÓN Y DESPLIEGUE
+            DEV->>DEV: Desarrollo Ágil y Despliegue en Prod
+            DEV-->>PO: Entrega Solución y Runbook de Soporte
+            end
         end
     else Es Baja Prioridad o Inviable
-        LT-->>PO: Rechaza, Archiva o Pospone Iniciativa
+        LT-->>PO: Rechaza / Archiva Iniciativa
     end
-```
