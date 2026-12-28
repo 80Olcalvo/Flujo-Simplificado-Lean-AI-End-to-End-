@@ -56,40 +56,38 @@ En la Fase 1, cada idea (Ficha Única) se evalúa en una sesión de 30 minutos c
 ### Flujograma Formal: Ciclo de Vida Lean AI 2.0
 
 ```mermaid
-flowchart TD
-    subgraph F1["Fase 1: Entrada y Filtro Express (1-2 días)"]
+flowchart LR
+    subgraph F1["Fase 1: Entrada y<br/>Filtro Express (1-2 días)"]
         direction TB
         A(["1. Idea / Ficha Única"]) --> B{"2. Filtro &<br/>Matriz de Prioridad"}
-        B -->|"Quick Win /<br/>Estratégico"| C["3. Aprobación<br/>de Intención"]
         B -->|"Bajo Impacto /<br/>Alto Esfuerzo"| Z(["Archivar / Descartar"])
+        B -->|"Quick Win /<br/>Estratégico"| C["3. Aprobación<br/>de Intención"]
     end
 
-    subgraph F2["Fase 2: Refinamiento Técnico & Data Handoff (2-3 días)"]
+    subgraph F2["Fase 2: Refinamiento Técnico<br/>& Data Handoff (2-3 días)"]
         direction TB
         D["4. Refinamiento & Data Handoff<br/>(2-3 días máx.)"] --> E{"¿Cumple DoR?<br/>Datos + Accesos + I/O"}
         E -->|"No"| F["Bloqueado:<br/>Pendiente por Negocio"]
         F -.->|"Completar<br/>datos / accesos"| D
     end
 
-    C --> D
-
-    subgraph F3["Fase 3: PoC Timeboxed y Aprobación Financiera (1-2 semanas)"]
+    subgraph F3["Fase 3: PoC Timeboxed y<br/>Aprobación Financiera (1-2 sem.)"]
         direction TB
         G["5. PoC Timeboxed<br/>(7-10 días)"] --> H{"¿PoC Exitosa?"}
-        H -->|"Sí"| I["6. Cálculo TCO<br/>& Aprobación"]
         H -->|"No"| Y(["Cancelar / Fail-Fast"])
+        H -->|"Sí"| I["6. Cálculo TCO<br/>& Aprobación"]
     end
 
-    E -->|"Sí"| G
-
-    subgraph F4["Fase 4: Construcción, Despliegue y Auto-Soporte (2-4 semanas)"]
+    subgraph F4["Fase 4: Construcción, Despliegue<br/>y Auto-Soporte (2-4 sem.)"]
         direction TB
-        J["7. Desarrollo Ágil Kanban"] --> K["8. Paso a Producción"]
-        K --> L["9. Transición Operativa & Runbook"]
+        J["7. Desarrollo<br/>Ágil Kanban"] --> K["8. Paso a<br/>Producción"]
+        K --> L["9. Transición Operativa<br/>& Runbook"]
     end
 
-    I --> J
-    L --> M(["Solución Operativa"])
+    F1 -->|"Aprobado"| F2
+    F2 -->|"Sí (DoR OK)"| F3
+    F3 -->|"GO Financiero"| F4
+    F4 --> M(["Solución<br/>Operativa"])
 
     style F1 fill:#3b82f6,fill-opacity:0.08,stroke:#3b82f6,stroke-width:1.5px
     style F2 fill:#f97316,fill-opacity:0.08,stroke:#f97316,stroke-width:1.5px
